@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التسجيل | Génie Phone Academy</title>
+<meta name="description" content="تكوين في صيانة الهواتف الذكية بالجزائر العاصمة: دورات حضورية وأونلاين للمبتدئين والمحترفين.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html"><img src="assets/logo.png" alt="Génie Phone Academy"></a><a class="btn" href="register.html">سجّل الآن</a></header>
+<main><section><h1 class="t">التسجيل</h1><p>عمّر الفورم، يتفتحلك WhatsApp والرسالة واجدة. اضغط "إرسال" باش يوصلنا الطلب.</p>
+<form id="f">
+<fieldset><legend>واش حاب تقرا؟</legend><label class="choice"><input type="radio" name="course" value="حضوري - دورة المبتدئين" data-id="h1" required><span><b>دورة المبتدئين</b><small>حضوري</small></span></label><label class="choice"><input type="radio" name="course" value="حضوري - دورة التطبيق 100%" data-id="h2" required><span><b>دورة التطبيق 100%</b><small>حضوري</small></span></label><label class="choice"><input type="radio" name="course" value="أونلاين - Level 1 مبتدئ" data-id="o1" required><span><b>Level 1 مبتدئ</b><small>أونلاين</small></span></label><label class="choice"><input type="radio" name="course" value="أونلاين - Level 2 محترفين" data-id="o2" required><span><b>Level 2 محترفين</b><small>أونلاين</small></span></label></fieldset>
+<label>الاسم واللقب<input name="name" required autocomplete="name"></label>
+<label>رقم الهاتف<input name="phone" type="tel" inputmode="tel" dir="ltr" required pattern="[0-9+ ]{9,16}" autocomplete="tel" placeholder="05 / 06 / 07"></label>
+<label>الولاية<select name="wilaya" required><option value="">اختار</option><option>01 - أدرار</option><option>02 - الشلف</option><option>03 - الأغواط</option><option>04 - أم البواقي</option><option>05 - باتنة</option><option>06 - بجاية</option><option>07 - بسكرة</option><option>08 - بشار</option><option>09 - البليدة</option><option>10 - البويرة</option><option>11 - تمنراست</option><option>12 - تبسة</option><option>13 - تلمسان</option><option>14 - تيارت</option><option>15 - تيزي وزو</option><option>16 - الجزائر</option><option>17 - الجلفة</option><option>18 - جيجل</option><option>19 - سطيف</option><option>20 - سعيدة</option><option>21 - سكيكدة</option><option>22 - سيدي بلعباس</option><option>23 - عنابة</option><option>24 - قالمة</option><option>25 - قسنطينة</option><option>26 - المدية</option><option>27 - مستغانم</option><option>28 - المسيلة</option><option>29 - معسكر</option><option>30 - ورقلة</option><option>31 - وهران</option><option>32 - البيض</option><option>33 - إليزي</option><option>34 - برج بوعريريج</option><option>35 - بومرداس</option><option>36 - الطارف</option><option>37 - تندوف</option><option>38 - تيسمسيلت</option><option>39 - الوادي</option><option>40 - خنشلة</option><option>41 - سوق أهراس</option><option>42 - تيبازة</option><option>43 - ميلة</option><option>44 - عين الدفلى</option><option>45 - النعامة</option><option>46 - عين تموشنت</option><option>47 - غرداية</option><option>48 - غليزان</option><option>49 - تيميمون</option><option>50 - برج باجي مختار</option><option>51 - أولاد جلال</option><option>52 - بني عباس</option><option>53 - عين صالح</option><option>54 - عين قزام</option><option>55 - تقرت</option><option>56 - جانت</option><option>57 - المغير</option><option>58 - المنيعة</option><option>خارج الجزائر</option></select></label>
+<label>المستوى تاعك<select name="level" required><option value="">اختار</option><option>مبتدئ تماما</option><option>عندي النظري</option><option>نخدم في الصيانة</option></select></label>
+<label>تحتاج مبيت؟ (للحضوري)<select name="lodging"><option>لا</option><option>نعم</option></select></label>
+<label>ملاحظة (اختياري)<textarea name="note" rows="3"></textarea></label>
+<button class="btn" type="submit">إرسال عبر WhatsApp</button></form></section></main><footer><img src="assets/logo_white.png" alt="Génie Phone Academy"><p>تكوين صيانة الهواتف الذكية · الجزائر العاصمة</p><p>WhatsApp: <a href="https://wa.me/213771481781" dir="ltr">0771 48 17 81</a></p></footer>
+<script>
+const f=document.getElementById('f'),c=new URLSearchParams(location.search).get('c');
+f.querySelectorAll('[name=course]').forEach(r=>{if(r.dataset.id===c)r.checked=true});
+f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);
+const t=['طلب تسجيل','الدورة: '+d.get('course'),'الاسم: '+d.get('name'),'الهاتف: '+d.get('phone'),'الولاية: '+d.get('wilaya'),'المستوى: '+d.get('level'),'المبيت: '+d.get('lodging'),'ملاحظة: '+(d.get('note')||'-')].join('\n');
+location.href='https://wa.me/213771481781?text='+encodeURIComponent(t);});
+</script></body></html>
